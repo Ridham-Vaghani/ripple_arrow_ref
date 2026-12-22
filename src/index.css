@@ -1,0 +1,124 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Outfit", system-ui, -apple-system, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: #f1f6f9;
+    color: #0f354c;
+    font-family: var(--font-sans);
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior: none;
+    touch-action: manipulation;
+  }
+
+  button {
+    font-family: inherit;
+  }
+}
+
+.board-paper {
+  box-shadow:
+    0 18px 46px -22px rgba(15, 53, 76, 0.16),
+    0 2px 8px rgba(15, 53, 76, 0.05),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+/* Forward bump toward blocker then snap back */
+@keyframes tangled-bump-reset {
+  0% {
+    transform: translate(0, 0);
+  }
+  22% {
+    transform: translate(var(--bump-x, 12px), var(--bump-y, 0));
+  }
+  45% {
+    transform: translate(calc(var(--bump-x, 12px) * -0.25), calc(var(--bump-y, 0) * -0.25));
+  }
+  68% {
+    transform: translate(calc(var(--bump-x, 12px) * 0.35), calc(var(--bump-y, 0) * 0.35));
+  }
+  100% {
+    transform: translate(0, 0);
+  }
+}
+
+.animate-tangled-bump {
+  animation: tangled-bump-reset 340ms cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+/* Hint pulse */
+@keyframes hint-pulse {
+  0%, 100% {
+    opacity: 0.48;
+  }
+  50% {
+    opacity: 0.16;
+  }
+}
+
+.animate-hint-ring {
+  animation: hint-pulse 1.1s ease-in-out infinite;
+}
+
+/* Pop-in for Stuck and Level Complete overlays */
+@keyframes pop-in {
+  0% {
+    transform: scale(0.92) translateY(8px);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+  }
+}
+
+.animate-pop-in {
+  animation: pop-in 260ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes star-bounce {
+  0% {
+    transform: scale(0.4) rotate(-18deg);
+    opacity: 0;
+  }
+  65% {
+    transform: scale(1.16) rotate(4deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+  }
+}
+
+.animate-star-bounce {
+  animation: star-bounce 420ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-tangled-bump,
+  .animate-hint-ring,
+  .animate-pop-in,
+  .animate-star-bounce {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+/* Safe area helpers for Capacitor Android / iOS */
+.pt-safe {
+  padding-top: max(env(safe-area-inset-top, 0px), 12px);
+}
+.pb-safe {
+  padding-bottom: max(env(safe-area-inset-bottom, 0px), 16px);
+}
